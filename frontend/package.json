@@ -14,8 +14,9 @@
     "cap:sync": "npm run build && npx cap sync android",
     "ios:sync": "npm run build && npx cap sync ios",
     "android:open": "npx cap open android",
-    "android:debug": "npm run cap:sync && cd android && ./gradlew assembleDebug",
-    "android:bundle": "npm run cap:sync && cd android && ./gradlew bundleRelease"
+    "android:debug": "npm run build:android && npx cap sync android && cd android && ./gradlew assembleDebug",
+    "android:bundle": "npm run build:android && npx cap sync android && cd android && ./gradlew bundleRelease",
+    "build:android": "tsc -b && vite build --mode android"
   },
   "dependencies": {
     "@capacitor/app": "^8.1.2",
